@@ -1,0 +1,8 @@
+**/.dart_tool/
+**/build/
+**/target/
+**/.idea/
+**/.env
+**/local.properties
+**/.flutter-plugins-dependencies
+**/*.iml
