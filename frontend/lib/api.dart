@@ -1,9 +1,14 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class Api {
-  static const base = String.fromEnvironment('API_URL', defaultValue: 'http://10.0.2.2:8080/api/v1');
+  // WEB SUPPORT: browsers use localhost, not the Android emulator host alias.
+  // Override API_URL for Codespaces, physical devices or production HTTPS.
+  // Browser requests to another origin require CORS on the backend.
+  static const base = String.fromEnvironment('API_URL',
+      defaultValue: kIsWeb ? 'http://localhost:8080/api/v1' : 'http://10.0.2.2:8080/api/v1');
   static const demo = bool.fromEnvironment('DEMO', defaultValue: true);
   final storage = const FlutterSecureStorage();
   String? token;
